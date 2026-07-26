@@ -1,13 +1,13 @@
 {
-  "name": "Animus Companion 7.5 Full-Screen Map Test",
+  "name": "Animus Companion 7.5 Persistent Navigation Test",
   "short_name": "Animus Map Test",
-  "description": "Isolated test build of the immersive full-screen iPhone map architecture.",
+  "description": "Isolated test build with persistent safe-area-aware navigation over the immersive full-screen map.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#030708",
   "theme_color": "#050a0b",
-  "id": "./?pwa=v750-test1",
+  "id": "./?pwa=v750-test3",
   "categories": [
     "games",
     "utilities"

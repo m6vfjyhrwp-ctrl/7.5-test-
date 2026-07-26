@@ -1,11 +1,11 @@
 {
-  "version": "7.5.0-test.2",
-  "name": "Immersive Full-Screen Map Test",
+  "version": "7.5.0-test.3",
+  "name": "Persistent Full-Screen Navigation Test",
   "databaseVersion": 9,
   "userDataVersion": 3,
   "storageKey": "acbf-companion-m3",
   "released": "2026-07-26",
-  "buildId": "animus-v7.5.0-test.2-20260726",
+  "buildId": "animus-v7.5.0-test.3-20260726",
   "releaseChannel": "test",
   "integrityManifestVersion": 2,
   "buildDate": "2026-07-26"

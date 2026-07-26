@@ -426,7 +426,7 @@ main{padding-top:calc(62px + var(--safe-top));}
 @media(prefers-reduced-motion:reduce){#mapPanel .marker{transition:none}#mapPanel .marker.selected{animation:none}}
 
 
-/* v7.5.0-test.2 — Immersive Full-Screen Map Test Architecture */
+/* v7.5.0-test.3 — Immersive Full-Screen Map Test Architecture */
 body{min-height:100dvh;overflow:hidden;background:#020708}
 main{padding:0!important;min-height:100dvh}
 #mapPanel.active{position:fixed!important;inset:0!important;margin:0!important;display:block!important;z-index:1;background:#041012}
@@ -460,4 +460,128 @@ body:not(.map-tab-active) .app-panel.active{position:relative!important;z-index:
   .tab-bar{left:max(8px,var(--safe-left));right:auto;top:calc(var(--safe-top) + 58px);bottom:auto;width:70px;height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 66px);flex-direction:column}
   #mapPanel .map-controls{bottom:max(10px,var(--safe-bottom))!important}
   #mapPanel .map-status-pill{bottom:max(10px,var(--safe-bottom))!important;left:calc(max(8px,var(--safe-left)) + 78px)!important}
+}
+
+
+/* v7.5.0-test.3 — Persistent Full-Screen Navigation */
+/* Keep the iPhone navigation dock and floating brand header available in every map mode. */
+.app-fullscreen .app-header{
+  display:flex!important;
+  pointer-events:none;
+}
+.app-fullscreen .app-header>*{pointer-events:auto}
+.app-fullscreen .tab-bar{
+  display:flex!important;
+  position:fixed!important;
+  z-index:160!important;
+  left:max(8px,var(--safe-left))!important;
+  right:max(8px,var(--safe-right))!important;
+  bottom:max(8px,var(--safe-bottom))!important;
+  height:58px!important;
+  padding:0!important;
+  border:1px solid rgba(192,214,213,.24)!important;
+  border-radius:20px!important;
+  background:rgba(3,10,12,.80)!important;
+  box-shadow:0 12px 38px rgba(0,0,0,.62)!important;
+  backdrop-filter:blur(22px) saturate(1.25)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.25)!important;
+  overflow:hidden!important;
+}
+.app-fullscreen #mapPanel .map-controls{
+  bottom:calc(max(8px,var(--safe-bottom)) + 72px)!important;
+}
+.app-fullscreen #mapPanel .map-status-pill{
+  bottom:calc(max(8px,var(--safe-bottom)) + 76px)!important;
+}
+
+/* Replace the old full-width map card with two compact floating control groups. */
+#mapPanel .map-topbar,
+.app-fullscreen #mapPanel .map-topbar{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  left:max(10px,var(--safe-left))!important;
+  right:max(10px,var(--safe-right))!important;
+  min-height:0!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  pointer-events:none;
+}
+#mapPanel .map-context{
+  display:flex!important;
+  align-items:baseline!important;
+  gap:7px!important;
+  min-width:0;
+  max-width:min(54vw,260px);
+  padding:10px 13px!important;
+  border:1px solid rgba(214,192,139,.25);
+  border-radius:999px;
+  background:rgba(4,13,15,.78);
+  box-shadow:0 9px 28px rgba(0,0,0,.34);
+  backdrop-filter:blur(20px) saturate(1.2);
+  -webkit-backdrop-filter:blur(20px) saturate(1.2);
+  pointer-events:auto;
+  overflow:hidden;
+}
+#mapPanel .map-context b,
+#mapPanel .map-context small{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#mapPanel .map-context b{flex:0 1 auto;font-size:.92rem}
+#mapPanel .map-context small{flex:1 1 auto;font-size:.66rem}
+#mapPanel .map-context small::before{content:"• ";color:var(--gold2)}
+#mapPanel .map-action-row{
+  flex:0 0 auto;
+  padding:4px;
+  border:1px solid rgba(214,192,139,.22);
+  border-radius:17px;
+  background:rgba(4,13,15,.78);
+  box-shadow:0 9px 28px rgba(0,0,0,.34);
+  backdrop-filter:blur(20px) saturate(1.2);
+  -webkit-backdrop-filter:blur(20px) saturate(1.2);
+  pointer-events:auto;
+}
+#mapPanel .map-action-row>.icon-button{min-width:42px;min-height:42px;border-radius:13px;background:rgba(11,27,30,.72)}
+
+/* Ensure sheets and floating controls never fall behind the persistent dock. */
+#mapPanel .location-browser{z-index:170!important}
+.detail-sheet{z-index:180!important}
+.modal-backdrop,.sheet-backdrop{z-index:190}
+.drawer{z-index:200}
+.toast{z-index:220}
+
+@media(max-width:430px){
+  #mapPanel .map-context{max-width:48vw;padding:9px 11px!important}
+  #mapPanel .map-context b{font-size:.86rem}
+  #mapPanel .map-context small{font-size:.61rem}
+  #mapPanel .map-action-row{gap:4px;padding:3px}
+  #mapPanel .map-action-row>.icon-button{min-width:40px;min-height:40px;padding:8px}
+  .app-fullscreen .tab-bar{height:56px!important}
+  .app-fullscreen #mapPanel .map-controls{bottom:calc(max(8px,var(--safe-bottom)) + 68px)!important}
+  .app-fullscreen #mapPanel .map-status-pill{bottom:calc(max(8px,var(--safe-bottom)) + 72px)!important}
+}
+@media(max-width:360px){
+  #mapPanel .map-context{max-width:42vw}
+  #mapPanel .map-context small{display:none}
+  #mapPanel .toolbar-priority{display:none}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .app-fullscreen .tab-bar{
+    left:max(8px,var(--safe-left))!important;
+    right:auto!important;
+    top:calc(var(--safe-top) + 58px)!important;
+    bottom:auto!important;
+    width:70px!important;
+    height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 66px)!important;
+    flex-direction:column!important;
+  }
+  .app-fullscreen #mapPanel .map-controls{bottom:max(10px,var(--safe-bottom))!important}
+  .app-fullscreen #mapPanel .map-status-pill{bottom:max(10px,var(--safe-bottom))!important;left:calc(max(8px,var(--safe-left)) + 78px)!important}
 }

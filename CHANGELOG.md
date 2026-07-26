@@ -1,13 +1,21 @@
+## 7.5.0-test.3 — Persistent Full-Screen Navigation Test
+
+- Keeps the floating bottom navigation dock visible in full-screen map mode.
+- Preserves iPhone safe-area spacing above the Home indicator.
+- Replaces the large map card treatment with a compact map-information pill and separate floating actions.
+- Raises drawers, sheets, menus, and toasts above the persistent navigation.
+- Preserves the test.2 two-axis panning and camera behavior.
+
 # Changelog
 
-## 7.5.0-test.2 — Two-Axis Pan Reachability Hotfix
+## 7.5.0-test.3 — Two-Axis Pan Reachability Hotfix
 
 - Added guaranteed vertical map travel at minimum zoom.
 - Introduced modest vertical overscan so locations can be moved above or below floating controls without exposing empty space.
 - Preserved full-screen safe-area layout, horizontal panning, pinch zoom, markers, routes, saves, and existing test architecture.
 
 
-## 7.5.0-test.2 — Immersive Full-Screen Map Test
+## 7.5.0-test.3 — Immersive Full-Screen Map Test
 
 - Converted the map screen to a true full-viewport layer.
 - Extended map rendering behind the iPhone status and Home-indicator areas.
