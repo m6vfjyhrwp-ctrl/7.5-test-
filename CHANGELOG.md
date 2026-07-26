@@ -1,6 +1,13 @@
 # Changelog
 
-## 7.5.0-test.1 — Immersive Full-Screen Map Test
+## 7.5.0-test.2 — Two-Axis Pan Reachability Hotfix
+
+- Added guaranteed vertical map travel at minimum zoom.
+- Introduced modest vertical overscan so locations can be moved above or below floating controls without exposing empty space.
+- Preserved full-screen safe-area layout, horizontal panning, pinch zoom, markers, routes, saves, and existing test architecture.
+
+
+## 7.5.0-test.2 — Immersive Full-Screen Map Test
 
 - Converted the map screen to a true full-viewport layer.
 - Extended map rendering behind the iPhone status and Home-indicator areas.

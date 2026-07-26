@@ -12,3 +12,7 @@ This package is an isolated test build for the immersive full-screen iPhone map 
 - Jackdaw upgrade limits from 7.4.1 remain preserved.
 
 Do not replace the production repository until this test build has been accepted on physical iPhone Safari and as an installed PWA.
+
+## Test 2 pan correction
+
+The map now includes guaranteed up/down travel at the overview zoom so markers hidden beneath the floating header, controls, or bottom navigation can be moved into reach.

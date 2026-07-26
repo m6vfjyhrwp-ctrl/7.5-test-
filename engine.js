@@ -1,5 +1,5 @@
 "use strict";
-/** Animus Map Engine 5.0 Test — immersive full-screen cover, two-axis bounded pan, and anchored pinch zoom. */
+/** Animus Map Engine 5.0 Test 2 — immersive full-screen map with guaranteed two-axis panning. */
 (() => {
   const viewport = document.getElementById("viewport");
   const stage = document.getElementById("stage");
@@ -7,6 +7,7 @@
   if (!viewport || !stage) return;
 
   const MAP_ASPECT = 1944 / 1665;
+  const MIN_VERTICAL_PAN_RATIO = 0.18; // keeps map content reachable above and below floating UI at overview zoom
   const state = {
     x: 0, y: 0, scale: 1, min: 1, max: 6,
     baseWidth: 0, baseHeight: 0,
@@ -27,14 +28,18 @@
     const oldCenterX = ((vw / 2 - state.x) / state.scale) / oldWidth;
     const oldCenterY = ((vh / 2 - state.y) / state.scale) / oldHeight;
 
-    // Fill the complete iPhone viewport without stretching the source map.
-    // Outer map edges may be cropped at the default camera; users can pan freely to reach them.
+    // Fill the iPhone viewport without stretching the source map.
+    // Add a modest vertical overscan reserve so users can always move map content
+    // above or below floating controls, even at the minimum overview zoom.
+    const coverHeight = vw / MAP_ASPECT;
+    const coverWidth = vh * MAP_ASPECT;
     if (vw / vh > MAP_ASPECT) {
       state.baseWidth = vw;
-      state.baseHeight = vw / MAP_ASPECT;
+      state.baseHeight = Math.max(coverHeight, vh * (1 + MIN_VERTICAL_PAN_RATIO));
+      state.baseWidth = state.baseHeight * MAP_ASPECT;
     } else {
-      state.baseHeight = vh;
-      state.baseWidth = vh * MAP_ASPECT;
+      state.baseHeight = vh * (1 + MIN_VERTICAL_PAN_RATIO);
+      state.baseWidth = Math.max(coverWidth, state.baseHeight * MAP_ASPECT);
     }
     setDynamicStyle(stage, { width: `${state.baseWidth}px`, height: `${state.baseHeight}px` });
 

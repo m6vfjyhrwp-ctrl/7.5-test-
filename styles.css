@@ -426,7 +426,7 @@ main{padding-top:calc(62px + var(--safe-top));}
 @media(prefers-reduced-motion:reduce){#mapPanel .marker{transition:none}#mapPanel .marker.selected{animation:none}}
 
 
-/* v7.5.0-test.1 — Immersive Full-Screen Map Test Architecture */
+/* v7.5.0-test.2 — Immersive Full-Screen Map Test Architecture */
 body{min-height:100dvh;overflow:hidden;background:#020708}
 main{padding:0!important;min-height:100dvh}
 #mapPanel.active{position:fixed!important;inset:0!important;margin:0!important;display:block!important;z-index:1;background:#041012}
