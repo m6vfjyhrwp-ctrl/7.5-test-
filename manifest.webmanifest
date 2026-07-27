@@ -1,7 +1,7 @@
 {
-  "name": "Animus Companion 7.5 Persistent Navigation Test",
-  "short_name": "Animus Map Test",
-  "description": "Isolated test build with persistent safe-area-aware navigation over the immersive full-screen map.",
+  "name": "Animus Companion 7.5 Navigation First",
+  "short_name": "Animus Companion",
+  "description": "Production Navigation First milestone with persistent safe-area-aware navigation over the immersive map.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

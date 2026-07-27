@@ -1,12 +1,12 @@
 {
-  "version": "7.5.0-test.4",
-  "name": "Universal Safe Interaction Layout Test",
+  "version": "7.5.0",
+  "name": "Navigation First",
   "databaseVersion": 9,
   "userDataVersion": 3,
   "storageKey": "acbf-companion-m3",
-  "released": "2026-07-26",
-  "buildId": "animus-v7.5.0-test.4-20260726",
-  "releaseChannel": "test",
+  "released": "2026-07-27",
+  "buildId": "animus-v7.5.0-navigation-first-20260727",
+  "releaseChannel": "production",
   "integrityManifestVersion": 2,
-  "buildDate": "2026-07-26"
+  "buildDate": "2026-07-27"
 }
