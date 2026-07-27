@@ -1,4 +1,11 @@
-## 7.5.0-test.3 — Persistent Full-Screen Navigation Test
+## 7.5.0-test.4 — Universal Safe Interaction Layout
+- Unified top, side, and bottom safe interaction zones.
+- Reduced header and dock footprint while preserving 44-point touch targets.
+- Repositioned floating controls and sheets to avoid the dock and screen edges.
+- Added Developer Layout Overlay and explicit Feedback Capture export.
+- Added visual-viewport synchronization for iPhone rotation and Display Zoom.
+
+## 7.5.0-test.4 — Persistent Full-Screen Navigation Test
 
 - Keeps the floating bottom navigation dock visible in full-screen map mode.
 - Preserves iPhone safe-area spacing above the Home indicator.
@@ -8,14 +15,14 @@
 
 # Changelog
 
-## 7.5.0-test.3 — Two-Axis Pan Reachability Hotfix
+## 7.5.0-test.4 — Two-Axis Pan Reachability Hotfix
 
 - Added guaranteed vertical map travel at minimum zoom.
 - Introduced modest vertical overscan so locations can be moved above or below floating controls without exposing empty space.
 - Preserved full-screen safe-area layout, horizontal panning, pinch zoom, markers, routes, saves, and existing test architecture.
 
 
-## 7.5.0-test.3 — Immersive Full-Screen Map Test
+## 7.5.0-test.4 — Immersive Full-Screen Map Test
 
 - Converted the map screen to a true full-viewport layer.
 - Extended map rendering behind the iPhone status and Home-indicator areas.

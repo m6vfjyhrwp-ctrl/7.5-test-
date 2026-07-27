@@ -5,7 +5,7 @@
   const STORE = "acbf-companion-m3";
   const BACKUP_FORMAT = "animus-companion-backup";
   const RELEASE = window.ANIMUS_RELEASE_IDENTITY || {};
-  const APP_VERSION = RELEASE.version || "7.5.0-test.3";
+  const APP_VERSION = RELEASE.version || "7.5.0-test.4";
   const STATUS_VALUES = ["not-started", "discovered", "attempted", "completed", "needs-recheck"];
   const MODE_COPY = {
     normal: "Balanced visibility. All stored locations are visible with full details.",
@@ -1009,6 +1009,23 @@
       registration.addEventListener("updatefound", () => { const worker = registration.installing; worker?.addEventListener("statechange", () => { if (worker.state === "installed" && navigator.serviceWorker.controller) toast("Update available — tap Update now", () => location.reload()); const updateAction=$("toastUndo"); if(updateAction) updateAction.textContent="Update now"; }); });
     } catch (error) { console.error("Service worker registration failed", error); }
   });
+
+
+  // v7.5.0-test.4: keep every floating surface aligned to one visual-viewport model.
+  const syncSafeInteractionLayout = () => {
+    const vv = window.visualViewport;
+    const width = vv?.width || innerWidth;
+    const height = vv?.height || innerHeight;
+    document.documentElement.style.setProperty("--visual-viewport-width", `${width}px`);
+    document.documentElement.style.setProperty("--visual-viewport-height", `${height}px`);
+    document.documentElement.style.setProperty("--visual-offset-top", `${vv?.offsetTop || 0}px`);
+    document.documentElement.style.setProperty("--visual-offset-left", `${vv?.offsetLeft || 0}px`);
+    window.dispatchEvent(new CustomEvent("animus:layout-change", {detail:{width,height,fullscreen:document.body.classList.contains("app-fullscreen")}}));
+  };
+  visualViewport?.addEventListener("resize", syncSafeInteractionLayout, {passive:true});
+  visualViewport?.addEventListener("scroll", syncSafeInteractionLayout, {passive:true});
+  window.addEventListener("orientationchange", () => setTimeout(syncSafeInteractionLayout, 80));
+  syncSafeInteractionLayout();
 
   // v7.5 test: expose active map state to the full-screen layout without changing stored navigation.
   const syncMapTabClass = () => document.body.classList.toggle("map-tab-active", document.getElementById("mapPanel")?.classList.contains("active"));

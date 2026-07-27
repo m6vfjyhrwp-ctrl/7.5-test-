@@ -426,7 +426,7 @@ main{padding-top:calc(62px + var(--safe-top));}
 @media(prefers-reduced-motion:reduce){#mapPanel .marker{transition:none}#mapPanel .marker.selected{animation:none}}
 
 
-/* v7.5.0-test.3 — Immersive Full-Screen Map Test Architecture */
+/* v7.5.0-test.4 — Immersive Full-Screen Map Test Architecture */
 body{min-height:100dvh;overflow:hidden;background:#020708}
 main{padding:0!important;min-height:100dvh}
 #mapPanel.active{position:fixed!important;inset:0!important;margin:0!important;display:block!important;z-index:1;background:#041012}
@@ -463,7 +463,7 @@ body:not(.map-tab-active) .app-panel.active{position:relative!important;z-index:
 }
 
 
-/* v7.5.0-test.3 — Persistent Full-Screen Navigation */
+/* v7.5.0-test.4 — Persistent Full-Screen Navigation */
 /* Keep the iPhone navigation dock and floating brand header available in every map mode. */
 .app-fullscreen .app-header{
   display:flex!important;
@@ -585,3 +585,60 @@ body:not(.map-tab-active) .app-panel.active{position:relative!important;z-index:
   .app-fullscreen #mapPanel .map-controls{bottom:max(10px,var(--safe-bottom))!important}
   .app-fullscreen #mapPanel .map-status-pill{bottom:max(10px,var(--safe-bottom))!important;left:calc(max(8px,var(--safe-left)) + 78px)!important}
 }
+
+
+/* v7.5.0-test.4 — Universal Safe Interaction Layout */
+:root{
+  --ui-edge:clamp(12px,3.2vw,18px);
+  --ui-top:calc(var(--safe-top) + 58px);
+  --ui-header-h:48px;
+  --ui-dock-gap:10px;
+  --ui-dock-h:56px;
+  --ui-bottom:calc(max(var(--safe-bottom),8px) + var(--ui-dock-gap) + var(--ui-dock-h));
+  --ui-control-size:46px;
+  --ui-right:calc(max(var(--safe-right),0px) + var(--ui-edge));
+  --ui-left:calc(max(var(--safe-left),0px) + var(--ui-edge));
+}
+.app-header{height:calc(56px + var(--safe-top))!important;padding-top:var(--safe-top)!important;padding-left:var(--ui-left)!important;padding-right:var(--ui-right)!important}
+.brand-lockup img{width:38px!important;height:38px!important}.brand-lockup strong{font-size:.95rem!important}.brand-lockup small{font-size:.62rem!important}
+#mapPanel .map-topbar,.app-fullscreen #mapPanel .map-topbar{top:var(--ui-top)!important;left:var(--ui-left)!important;right:var(--ui-right)!important}
+#mapPanel .map-context{min-height:44px;padding:8px 12px!important;max-width:min(52vw,250px)!important}
+#mapPanel .map-action-row{min-height:44px;max-width:calc(100vw - var(--ui-left) - var(--ui-right) - min(52vw,250px) - 8px);overflow:visible}
+#mapPanel .map-action-row>.icon-button{min-width:44px!important;min-height:44px!important;width:44px;height:44px;padding:7px!important}
+.tab-bar,.app-fullscreen .tab-bar{left:var(--ui-left)!important;right:var(--ui-right)!important;bottom:calc(max(var(--safe-bottom),8px) + var(--ui-dock-gap))!important;height:var(--ui-dock-h)!important;min-height:var(--ui-dock-h)!important}
+.tab{min-width:44px;min-height:44px}
+#mapPanel .map-controls,.app-fullscreen #mapPanel .map-controls{right:var(--ui-right)!important;bottom:calc(var(--ui-bottom) + 12px)!important;gap:9px!important}
+#mapPanel .map-controls button{width:var(--ui-control-size)!important;height:var(--ui-control-size)!important;min-width:var(--ui-control-size)!important;min-height:var(--ui-control-size)!important}
+#mapPanel .map-status-pill,.app-fullscreen #mapPanel .map-status-pill{left:var(--ui-left)!important;bottom:calc(var(--ui-bottom) + 14px)!important;max-width:calc(100vw - var(--ui-left) - var(--ui-right) - var(--ui-control-size) - 24px)}
+#mapPanel .active-filter-summary{top:calc(var(--ui-top) + 54px)!important;left:var(--ui-left)!important;right:var(--ui-right)!important}
+#mapPanel .location-browser{inset:auto var(--ui-edge) calc(var(--ui-bottom) + 8px) var(--ui-edge)!important;max-height:calc(100dvh - var(--ui-top) - var(--ui-bottom) - 28px)!important}
+.detail-sheet{padding-bottom:max(14px,var(--safe-bottom));max-height:calc(100dvh - var(--safe-top) - 12px)}
+.toast{bottom:calc(var(--ui-bottom) + 16px)!important;left:var(--ui-left)!important;right:var(--ui-right)!important;max-width:none!important}
+.more-actions-menu{max-height:calc(100dvh - var(--ui-top) - var(--ui-bottom) - 24px);overflow:auto}
+@media(max-width:390px){
+  :root{--ui-edge:10px;--ui-control-size:44px}
+  #mapPanel .map-context{max-width:45vw!important}
+  #mapPanel .map-context small{display:none}
+  #mapPanel .map-action-row{gap:2px!important;padding:2px!important}
+  #mapPanel .toolbar-priority{display:none!important}
+}
+@media(max-width:340px){#mapPanel .map-context{max-width:39vw!important}.brand-lockup small{display:none}}
+@media(orientation:landscape) and (max-height:560px){
+  :root{--ui-top:calc(var(--safe-top) + 6px);--ui-bottom:calc(max(var(--safe-bottom),8px) + 8px)}
+  .tab-bar,.app-fullscreen .tab-bar{left:var(--ui-left)!important;right:auto!important;top:calc(var(--safe-top) + 54px)!important;bottom:auto!important;width:64px!important;height:calc(100dvh - var(--safe-top) - var(--safe-bottom) - 64px)!important}
+  #mapPanel .map-topbar,.app-fullscreen #mapPanel .map-topbar{left:calc(var(--ui-left) + 74px)!important;right:calc(var(--ui-right) + 56px)!important}
+  #mapPanel .map-controls,.app-fullscreen #mapPanel .map-controls{bottom:max(10px,var(--safe-bottom))!important}
+  #mapPanel .map-status-pill,.app-fullscreen #mapPanel .map-status-pill{left:calc(var(--ui-left) + 74px)!important;bottom:max(10px,var(--safe-bottom))!important}
+}
+
+/* Developer-only layout overlay */
+#animusLayoutOverlay{position:fixed;inset:0;z-index:10000;pointer-events:none;font:600 10px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#fff}
+#animusLayoutOverlay .layout-safe{position:absolute;inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);border:2px dashed rgba(255,255,255,.8)}
+#animusLayoutOverlay .layout-top{position:absolute;top:0;left:0;right:0;height:var(--ui-top);background:rgba(255,80,80,.14);border-bottom:1px solid rgba(255,120,120,.9)}
+#animusLayoutOverlay .layout-bottom{position:absolute;left:0;right:0;bottom:0;height:calc(var(--ui-bottom) + 12px);background:rgba(80,130,255,.14);border-top:1px solid rgba(120,160,255,.9)}
+#animusLayoutOverlay .layout-left{position:absolute;left:0;top:0;bottom:0;width:var(--ui-left);background:rgba(80,255,150,.12)}
+#animusLayoutOverlay .layout-right{position:absolute;right:0;top:0;bottom:0;width:var(--ui-right);background:rgba(255,220,80,.12)}
+#animusLayoutOverlay .layout-label{position:absolute;padding:4px 6px;border-radius:5px;background:#020708e8;border:1px solid #fff8}
+#animusLayoutOverlay .layout-label.top{top:calc(var(--safe-top) + 3px);left:50%;transform:translateX(-50%)}
+#animusLayoutOverlay .layout-label.bottom{bottom:calc(var(--safe-bottom) + 3px);left:50%;transform:translateX(-50%)}
+.layout-debug-target{outline:2px solid rgba(255,220,80,.95)!important;outline-offset:2px!important}

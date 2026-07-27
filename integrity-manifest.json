@@ -1,18 +1,18 @@
 {
   "manifestVersion": 2,
-  "releaseVersion": "7.5.0-test.3",
-  "buildId": "animus-v7.5.0-test.3-20260726",
+  "releaseVersion": "7.5.0-test.4",
+  "buildId": "animus-v7.5.0-test.4-20260726",
   "algorithm": "SHA-256",
   "files": [
     {
       "path": "index.html",
-      "size": 21373,
-      "sha256": "d3f28b7dc7df25eef67672638f2d5e28ae7d9619323a903904d560caf9bbb0ca"
+      "size": 21982,
+      "sha256": "b10c8a4c692c95f74292f9322d34524127f003cbd7701946f6b24fe21730297f"
     },
     {
       "path": "styles.css",
-      "size": 51632,
-      "sha256": "4c82b34057b74030f3cfcc2f1921c1f23cd077d60feef413a68ebaf4ad92d96e"
+      "size": 57167,
+      "sha256": "67fd265fa921c53aae348b8ed979ac4828b2c774d816391e3030a4bbd9cc289b"
     },
     {
       "path": "startup-guard.js",
@@ -22,7 +22,7 @@
     {
       "path": "release-identity.js",
       "size": 432,
-      "sha256": "39e8ad757b41a77d16b9ce7c498412515cc6795c0a843948c5bdeaaf8d2a5536"
+      "sha256": "9bd7df5683532d71e482b89444ade07aea51eaefc760ea670466556fafd5e62b"
     },
     {
       "path": "integrity.js",
@@ -41,18 +41,18 @@
     },
     {
       "path": "app.js",
-      "size": 89671,
-      "sha256": "0a266a4824cd7e7f0fb67075153820dbafc2f8acf4a29bd3b4efb3a6c86bd9fc"
+      "size": 90773,
+      "sha256": "1c2aba29eb05b94df1cc1274a06087fa2c59e715fea0b55ad24019c77f198d6c"
     },
     {
       "path": "developer-console.js",
-      "size": 21173,
-      "sha256": "f28dfbf0797e1f5bdb8de94c1dd8c30c1506660f37387bd172cbc4fa0bb9d5ab"
+      "size": 26546,
+      "sha256": "95fabd925d9939391efb300ad72387860350cde5051b68b363831f9561c323ab"
     },
     {
       "path": "service-worker.js",
       "size": 2135,
-      "sha256": "1daaade74f6f642abe93735e328a270dc77ada6e28459d1fc0d33f9282c58318"
+      "sha256": "2609b95fda3548234d16214075b750471b84b506646e945adf36da5115a03e77"
     },
     {
       "path": "manifest.webmanifest",
@@ -62,12 +62,12 @@
     {
       "path": "VERSION.json",
       "size": 333,
-      "sha256": "6fd34dbcb94cb04a98dc4f7a01124f4e49294a0309d69197153ad4428d437c45"
+      "sha256": "e7c6fcac7916e98a8be4db9fa57ff1fd8e5eaa7dbe08c4514c9f2622ab3f6731"
     },
     {
       "path": "release-identity.json",
       "size": 429,
-      "sha256": "0bf19dcfbb8d7f22c18ad57ce73e73acc5e48c372124fdfde12754f83d61083c"
+      "sha256": "a39bc3b2ae48fb09112d277c79be6c018f297d17232d8303a131abbb7cb6705c"
     },
     {
       "path": "caribbean-map.jpg",
