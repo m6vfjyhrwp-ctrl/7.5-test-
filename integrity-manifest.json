@@ -1,18 +1,18 @@
 {
   "manifestVersion": 2,
-  "releaseVersion": "7.5.0",
-  "buildId": "animus-v7.5.0-navigation-first-20260727",
+  "releaseVersion": "7.6.0",
+  "buildId": "animus-v7.6.0-extended-world-20260727",
   "algorithm": "SHA-256",
   "files": [
     {
       "path": "index.html",
-      "size": 21883,
-      "sha256": "8cf615307690e4de9051941065e8d05b7e9e39fe0525453f055a0ff4b01b951a"
+      "size": 22277,
+      "sha256": "3516d2cb63d296fa2e56752e2fb5393b646ce067942665106e2c620b626d630b"
     },
     {
       "path": "styles.css",
-      "size": 57146,
-      "sha256": "0a8dc4d42a29c70ed72a23f2b792b32ca95b7f21f3067ca318021678bf368d97"
+      "size": 58213,
+      "sha256": "2618057cd58680ba5010a1558e68c445327eef74dada33a25db3134e74dc200f"
     },
     {
       "path": "startup-guard.js",
@@ -21,8 +21,8 @@
     },
     {
       "path": "release-identity.js",
-      "size": 451,
-      "sha256": "ffd29c9f1953e5d890e3db4564268e4867ae6acd1fc430c809d9a7f460060c98"
+      "size": 447,
+      "sha256": "5e81cc9cb0bba1e9630ec5495bd02f889d0f4f7aaeff7018f2425d46e34b4979"
     },
     {
       "path": "integrity.js",
@@ -31,8 +31,8 @@
     },
     {
       "path": "engine.js",
-      "size": 11304,
-      "sha256": "d7ae7953aee43b6db84bae221c3a02593dc4ed297a333fa3b692add689d18c1f"
+      "size": 8400,
+      "sha256": "8c3121fa4e20261ffae2c29ab0b212ea7fe839031d3ce75ba8018db49e93f6ba"
     },
     {
       "path": "database.js",
@@ -41,8 +41,8 @@
     },
     {
       "path": "app.js",
-      "size": 90664,
-      "sha256": "4df1af684968145d658078578feea3e6c12a3a4775c2ad13fa7e345b27f489c1"
+      "size": 90672,
+      "sha256": "1ddd62c50365ce30781bf6315343bbab63a060f93c8de93c1fbc71a8be76e3c5"
     },
     {
       "path": "developer-console.js",
@@ -50,29 +50,14 @@
       "sha256": "95fabd925d9939391efb300ad72387860350cde5051b68b363831f9561c323ab"
     },
     {
-      "path": "service-worker.js",
-      "size": 2030,
-      "sha256": "b838696a07cfd13cdf7c9a79685832ff08b0dd0f8a838a45da7c076e99afb504"
-    },
-    {
-      "path": "manifest.webmanifest",
-      "size": 697,
-      "sha256": "b2983db9334aaf45b47e045b91d9a9f288408a18f7e3f5357841f0aced3228e1"
-    },
-    {
-      "path": "VERSION.json",
-      "size": 320,
-      "sha256": "8bb6799080773ca0d372b17543c7efd29e0bb996f94bc64f2cfe7debdc21a850"
-    },
-    {
-      "path": "release-identity.json",
-      "size": 448,
-      "sha256": "d7b73c97b17f0f083be18f643accc192171deb775c8822e29af65907c7c05ff0"
-    },
-    {
       "path": "caribbean-map.jpg",
       "size": 1076786,
       "sha256": "67b2c8c66e8b9149c028ed295beb71599850dcc19314a9a30411bd9afc51cf11"
+    },
+    {
+      "path": "extended-world-background.jpg",
+      "size": 100986,
+      "sha256": "9a4824d171c13342ddc8923d85e7b864f9989ab12051f9b581140ab8ef663d22"
     },
     {
       "path": "man-o-war-hybrid.png",
@@ -100,6 +85,11 @@
       "sha256": "f4a09731082e9821d311e59112bc8730929b316fd57332bc076f3f997e7171b1"
     },
     {
+      "path": "manifest.webmanifest",
+      "size": 751,
+      "sha256": "fc4f3afe76a27b90b78169fedc98dcf0cc81223b585e97a420100cd4db386577"
+    },
+    {
       "path": "icon-180.png",
       "size": 44017,
       "sha256": "dc5986a319370a8e768a2d0262c7bd7bc4d9012c7cca7e2066fd0329bfeb01ee"
@@ -113,6 +103,16 @@
       "path": "icon-512.png",
       "size": 267605,
       "sha256": "571a37e22476307624acc10a1937133cb2c404a601c80f962a574c53d8705bf0"
+    },
+    {
+      "path": "VERSION.json",
+      "size": 345,
+      "sha256": "7bd1024e36fb735bb65bfdc46fea50bb0c9fb3916f41ccef8492bd1104993c58"
+    },
+    {
+      "path": "release-identity.json",
+      "size": 444,
+      "sha256": "441d387f3a5db67b5813dc8d4c95cd35ce3fa872ae5e374c3ae2fe40ef347be9"
     }
   ]
 }

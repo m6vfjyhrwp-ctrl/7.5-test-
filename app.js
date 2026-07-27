@@ -5,7 +5,7 @@
   const STORE = "acbf-companion-m3";
   const BACKUP_FORMAT = "animus-companion-backup";
   const RELEASE = window.ANIMUS_RELEASE_IDENTITY || {};
-  const APP_VERSION = RELEASE.version || "7.5.0";
+  const APP_VERSION = RELEASE.version || "7.6.0";
   const STATUS_VALUES = ["not-started", "discovered", "attempted", "completed", "needs-recheck"];
   const MODE_COPY = {
     normal: "Balanced visibility. All stored locations are visible with full details.",
@@ -260,7 +260,7 @@
         button.onclick = event => {
           event.stopPropagation();
           const rect = $("viewport").getBoundingClientRect();
-          window.ACBF_MAP?.focusPercent?.(item.x, item.y, Math.max(2.2, (window.ACBF_MAP?.getState?.().scale || 1) * 1.6), rect.width / 2, rect.height / 2);
+          window.ACBF_MAP?.focusPercentSafe?.(item.x, item.y, Math.max(2.2, (window.ACBF_MAP?.getState?.().scale || 1) * 1.6), rect.width / 2, rect.height / 2);
           setTimeout(renderMarkers, 230);
         };
         host.appendChild(button);
@@ -459,7 +459,7 @@
   }
   function focusLocation(location) {
     const rect = $("viewport").getBoundingClientRect();
-    window.ACBF_MAP?.focusPercent?.(location.mapPosition.x, location.mapPosition.y, Math.max(2.35, window.ACBF_MAP?.getState?.().scale || 1), rect.width / 2, rect.height * .36);
+    window.ACBF_MAP?.focusPercentSafe?.(location.mapPosition.x, location.mapPosition.y, Math.max(2.35, window.ACBF_MAP?.getState?.().scale || 1), rect.width / 2, rect.height * .36);
     setTimeout(renderMarkers, 230);
   }
   function closeSheet() {
@@ -1011,7 +1011,7 @@
   });
 
 
-  // v7.5.0: keep every floating surface aligned to one visual-viewport model.
+  // v7.6.0: keep every floating surface aligned to one visual-viewport model.
   const syncSafeInteractionLayout = () => {
     const vv = window.visualViewport;
     const width = vv?.width || innerWidth;

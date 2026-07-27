@@ -1,4 +1,4 @@
-# Animus Companion 7.5.0 Test Repository
+# Animus Companion 7.6.0 Test Repository
 
 This package is an isolated test build for the immersive full-screen iPhone map architecture. Upload every file in this ZIP to the root of a new GitHub repository and enable GitHub Pages from the main branch root.
 

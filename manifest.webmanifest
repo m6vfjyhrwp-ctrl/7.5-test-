@@ -1,7 +1,7 @@
 {
-  "name": "Animus Companion 7.5 Navigation First",
+  "name": "Animus Companion 7.5 Extended World Canvas and Playable Boundary",
   "short_name": "Animus Companion",
-  "description": "Production Navigation First milestone with persistent safe-area-aware navigation over the immersive map.",
+  "description": "Production Extended World Canvas and Playable Boundary milestone with persistent safe-area-aware navigation over the immersive map.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

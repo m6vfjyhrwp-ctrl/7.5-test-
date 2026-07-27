@@ -1,11 +1,11 @@
 {
-  "version": "7.5.0",
-  "name": "Navigation First",
+  "version": "7.6.0",
+  "name": "Extended World Canvas and Playable Boundary",
   "databaseVersion": 9,
   "userDataVersion": 3,
   "storageKey": "acbf-companion-m3",
   "released": "2026-07-27",
-  "buildId": "animus-v7.5.0-navigation-first-20260727",
+  "buildId": "animus-v7.6.0-extended-world-20260727",
   "releaseChannel": "production",
   "integrityManifestVersion": 2,
   "buildDate": "2026-07-27"

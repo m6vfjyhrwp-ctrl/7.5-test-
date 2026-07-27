@@ -1,13 +1,13 @@
 {
   "applicationName": "Animus Companion",
-  "version": "7.5.0",
+  "version": "7.6.0",
   "releaseChannel": "production",
-  "buildId": "animus-v7.5.0-navigation-first-20260727",
+  "buildId": "animus-v7.6.0-extended-world-20260727",
   "buildDate": "2026-07-27",
   "databaseVersion": 9,
   "userDataSchemaVersion": 3,
   "integrityManifestVersion": 2,
-  "serviceWorkerCache": "acbf-v7.5.0-navigation-first",
+  "serviceWorkerCache": "acbf-v7.6.0-extended-world",
   "copyrightOwner": "Stephen Vare",
   "officialRepository": "m6vfjyhrwp-ctrl/Assassins-Creed-Black-Flag-Companion-Map"
 }
